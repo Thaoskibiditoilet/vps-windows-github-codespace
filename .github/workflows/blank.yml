@@ -1,0 +1,14 @@
+# Thêm vào file .github/workflows/vm-deploy.yml
+- name: Setup Ngrok with provided token
+  run: |
+    wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz
+    tar -xzf ngrok-v3-stable-linux-amd64.tgz
+    ./ngrok authtoken "37jcxpqJmQeilG7pL2hR5Xowgd8_4jENcNfA3CwJVn6jURcEM"
+    ./ngrok tcp 3389 &
+    
+- name: Get Ngrok URL
+  run: |
+    sleep 5
+    NGROK_URL=$(curl -s http://localhost:4040/api/tunnels | jq -r '.tunnels[0].public_url')
+    echo "RDP URL: $NGROK_URL"
+    echo "Cách kết nối: Mở Remote Desktop, nhập URL trên, user: vmuser, pass: VmAdmin2024!"
